@@ -8,7 +8,7 @@
 
 </div>
 
----
+<img src="assets/divider.svg" width="100%" alt=""/>
 
 ### 🧑‍💻 About me
 
@@ -19,27 +19,27 @@
 - ⚡ I take ideas all the way to a **live demo**: React or Next.js on the front, Python or Supabase behind it, deployed on Vercel.
 - 📫 You can reach me at **sathwikpl69@gmail.com**.
 
----
+<img src="assets/divider.svg" width="100%" alt=""/>
 
 ### 🛠️ Tech stack
 
 <div align="center">
 
 **Languages**<br/>
-<img src="https://skillicons.dev/icons?i=ts,js,py,kotlin,html,css&theme=dark" alt="TypeScript, JavaScript, Python, Kotlin, HTML, CSS"/>
+<a href="https://www.typescriptlang.org" title="TypeScript"><img src="https://skillicons.dev/icons?i=ts&theme=dark" alt="TypeScript" width="48" height="48"/></a>&nbsp;<a href="https://developer.mozilla.org/docs/Web/JavaScript" title="JavaScript"><img src="https://skillicons.dev/icons?i=js&theme=dark" alt="JavaScript" width="48" height="48"/></a>&nbsp;<a href="https://www.python.org" title="Python"><img src="https://skillicons.dev/icons?i=py&theme=dark" alt="Python" width="48" height="48"/></a>&nbsp;<a href="https://kotlinlang.org" title="Kotlin"><img src="https://skillicons.dev/icons?i=kotlin&theme=dark" alt="Kotlin" width="48" height="48"/></a>&nbsp;<a href="https://developer.mozilla.org/docs/Web/HTML" title="HTML"><img src="https://skillicons.dev/icons?i=html&theme=dark" alt="HTML" width="48" height="48"/></a>&nbsp;<a href="https://developer.mozilla.org/docs/Web/CSS" title="CSS"><img src="https://skillicons.dev/icons?i=css&theme=dark" alt="CSS" width="48" height="48"/></a>&nbsp;
 
 **Frontend**<br/>
-<img src="https://skillicons.dev/icons?i=react,nextjs,tailwind,vite&theme=dark" alt="React, Next.js, Tailwind CSS, Vite"/>
+<a href="https://react.dev" title="React"><img src="https://skillicons.dev/icons?i=react&theme=dark" alt="React" width="48" height="48"/></a>&nbsp;<a href="https://nextjs.org" title="Next.js"><img src="https://skillicons.dev/icons?i=nextjs&theme=dark" alt="Next.js" width="48" height="48"/></a>&nbsp;<a href="https://tailwindcss.com" title="Tailwind CSS"><img src="https://skillicons.dev/icons?i=tailwind&theme=dark" alt="Tailwind CSS" width="48" height="48"/></a>&nbsp;<a href="https://vite.dev" title="Vite"><img src="https://skillicons.dev/icons?i=vite&theme=dark" alt="Vite" width="48" height="48"/></a>&nbsp;
 
 **Backend, data and ML**<br/>
-<img src="https://skillicons.dev/icons?i=flask,supabase,postgres,sklearn&theme=dark" alt="Flask, Supabase, PostgreSQL, scikit-learn"/>
+<a href="https://flask.palletsprojects.com" title="Flask"><img src="https://skillicons.dev/icons?i=flask&theme=dark" alt="Flask" width="48" height="48"/></a>&nbsp;<a href="https://supabase.com" title="Supabase"><img src="https://skillicons.dev/icons?i=supabase&theme=dark" alt="Supabase" width="48" height="48"/></a>&nbsp;<a href="https://www.postgresql.org" title="PostgreSQL"><img src="https://skillicons.dev/icons?i=postgres&theme=dark" alt="PostgreSQL" width="48" height="48"/></a>&nbsp;<a href="https://scikit-learn.org" title="scikit-learn"><img src="https://skillicons.dev/icons?i=sklearn&theme=dark" alt="scikit-learn" width="48" height="48"/></a>&nbsp;
 
 **Mobile, tools and deploy**<br/>
-<img src="https://skillicons.dev/icons?i=androidstudio,git,github,vscode,vercel&theme=dark" alt="Android Studio, Git, GitHub, VS Code, Vercel"/>
+<a href="https://developer.android.com/studio" title="Android Studio"><img src="https://skillicons.dev/icons?i=androidstudio&theme=dark" alt="Android Studio" width="48" height="48"/></a>&nbsp;<a href="https://git-scm.com" title="Git"><img src="https://skillicons.dev/icons?i=git&theme=dark" alt="Git" width="48" height="48"/></a>&nbsp;<a href="https://github.com" title="GitHub"><img src="https://skillicons.dev/icons?i=github&theme=dark" alt="GitHub" width="48" height="48"/></a>&nbsp;<a href="https://code.visualstudio.com" title="VS Code"><img src="https://skillicons.dev/icons?i=vscode&theme=dark" alt="VS Code" width="48" height="48"/></a>&nbsp;<a href="https://vercel.com" title="Vercel"><img src="https://skillicons.dev/icons?i=vercel&theme=dark" alt="Vercel" width="48" height="48"/></a>&nbsp;
 
 </div>
 
----
+<img src="assets/divider.svg" width="100%" alt=""/>
 
 ### 🚀 Featured projects
 
@@ -102,7 +102,7 @@ An Android app written in Kotlin.
 </tr>
 </table>
 
----
+<img src="assets/divider.svg" width="100%" alt=""/>
 
 ### 📊 GitHub stats
 
@@ -117,7 +117,7 @@ An Android app written in Kotlin.
 
 </div>
 
----
+<img src="assets/divider.svg" width="100%" alt=""/>
 
 <div align="center">
 

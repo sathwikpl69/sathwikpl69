@@ -1,90 +1,124 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" width="1000" height="300" role="img" aria-label="Sathwik P L – full-stack developer building web apps and machine-learning projects">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 320" width="1000" height="320" role="img" aria-label="Sathwik P L – full-stack developer building web apps and machine-learning projects">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0b1020"/>
-      <stop offset="1" stop-color="#141a33"/>
+      <stop offset="0" stop-color="#070b18"/><stop offset="1" stop-color="#11162e"/>
     </linearGradient>
-    <radialGradient id="b1"><stop offset="0" stop-color="#7c5cff" stop-opacity=".55"/><stop offset="1" stop-color="#7c5cff" stop-opacity="0"/></radialGradient>
-    <radialGradient id="b2"><stop offset="0" stop-color="#22d3ee" stop-opacity=".45"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient>
-    <radialGradient id="b3"><stop offset="0" stop-color="#f472b6" stop-opacity=".35"/><stop offset="1" stop-color="#f472b6" stop-opacity="0"/></radialGradient>
-    <linearGradient id="name" x1="0" x2="1">
-      <stop offset="0" stop-color="#a78bfa"/><stop offset=".5" stop-color="#22d3ee"/><stop offset="1" stop-color="#f472b6"/>
+    <!-- colours of the name cycle (SMIL, which GitHub's image renderer keeps) -->
+    <linearGradient id="name" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#a78bfa"><animate attributeName="stop-color" values="#a78bfa;#22d3ee;#f472b6;#a78bfa" dur="6s" repeatCount="indefinite"/></stop>
+      <stop offset=".5" stop-color="#22d3ee"><animate attributeName="stop-color" values="#22d3ee;#f472b6;#a78bfa;#22d3ee" dur="6s" repeatCount="indefinite"/></stop>
+      <stop offset="1" stop-color="#f472b6"><animate attributeName="stop-color" values="#f472b6;#a78bfa;#22d3ee;#f472b6" dur="6s" repeatCount="indefinite"/></stop>
     </linearGradient>
-    <clipPath id="card"><rect width="1000" height="300" rx="24"/></clipPath>
+    <radialGradient id="b1"><stop offset="0" stop-color="#7c5cff" stop-opacity=".5"/><stop offset="1" stop-color="#7c5cff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="b2"><stop offset="0" stop-color="#22d3ee" stop-opacity=".35"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient>
+    <radialGradient id="node"><stop offset="0" stop-color="#e0f2fe"/><stop offset="1" stop-color="#22d3ee"/></radialGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#1e293b" stroke-width="1"/></pattern>
+    <clipPath id="card"><rect width="1000" height="320" rx="24"/></clipPath>
+
+    <!-- network edges, reused for the travelling signals -->
+    <path id="e1" d="M640 80 L760 50"/><path id="e2" d="M640 80 L760 160"/><path id="e3" d="M640 160 L760 50"/>
+    <path id="e4" d="M640 160 L760 160"/><path id="e5" d="M640 160 L760 270"/><path id="e6" d="M640 240 L760 160"/>
+    <path id="e7" d="M640 240 L760 270"/><path id="e8" d="M760 50 L890 110"/><path id="e9" d="M760 160 L890 110"/>
+    <path id="e10" d="M760 160 L890 210"/><path id="e11" d="M760 270 L890 210"/><path id="e12" d="M640 80 L760 270"/>
+
     <style>
       .t { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
       .m { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
-      @keyframes float1 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(60px,30px); } }
-      @keyframes float2 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(-70px,-20px); } }
-      @keyframes float3 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(40px,-35px); } }
-      @keyframes spin { to { transform: rotate(360deg); } }
-      @keyframes spinr { to { transform: rotate(-360deg); } }
-      .up1 { transform-box: fill-box; transform-origin: center; animation: spinr 18s linear infinite; }
-      .up2 { transform-box: fill-box; transform-origin: center; animation: spin 26s linear infinite; }
+      @keyframes float1 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(70px,30px); } }
+      @keyframes float2 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(-80px,-25px); } }
+      @keyframes pan { from { transform: translateY(0); } to { transform: translateY(40px); } }
+      @keyframes draw { 0% { stroke-dashoffset: 900; fill-opacity: 0; } 60% { stroke-dashoffset: 0; fill-opacity: 0; } 100% { stroke-dashoffset: 0; fill-opacity: 1; } }
       @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
       @keyframes cycle { 0%, 3% { opacity: 0; transform: translateY(6px); } 7%, 22% { opacity: 1; transform: none; } 26%, 100% { opacity: 0; transform: translateY(-6px); } }
       @keyframes blink { 50% { opacity: 0; } }
-      @keyframes wave { 0%, 60%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(14deg); } 20%, 40% { transform: rotate(-8deg); } }
-      @keyframes shimmer { from { stop-color: #a78bfa; } to { stop-color: #22d3ee; } }
-      @keyframes twinkle { 0%,100% { opacity: .15; } 50% { opacity: .9; } }
+      @keyframes wave { 0%, 60%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(16deg); } 20%, 40% { transform: rotate(-8deg); } }
+      @keyframes pulse { 0%,100% { transform: scale(1); opacity: .85; } 50% { transform: scale(1.3); opacity: 1; } }
+      @keyframes edge { 0%,100% { stroke-opacity: .15; } 50% { stroke-opacity: .55; } }
+      @keyframes drift { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: .5; } 85% { opacity: .5; } 100% { transform: translateY(-290px); opacity: 0; } }
+      @keyframes scan { from { transform: translateY(-40px); } to { transform: translateY(360px); } }
+      @keyframes bar { 0%,100% { transform: scaleY(.25); } 50% { transform: scaleY(1); } }
       .blob1 { animation: float1 12s ease-in-out infinite; }
-      .blob2 { animation: float2 14s ease-in-out infinite; }
-      .blob3 { animation: float3 10s ease-in-out infinite; }
-      .ring1 { transform-origin: 820px 150px; animation: spin 18s linear infinite; }
-      .ring2 { transform-origin: 820px 150px; animation: spinr 26s linear infinite; }
-      .ring3 { transform-origin: 820px 150px; animation: spin 40s linear infinite; }
+      .blob2 { animation: float2 15s ease-in-out infinite; }
+      .grid { animation: pan 6s linear infinite; }
+      .scan { animation: scan 7s linear infinite; }
+      .name { fill: url(#name); stroke: url(#name); stroke-width: 1.5; stroke-dasharray: 900; animation: draw 3s ease-out both .4s; }
       .hi { animation: rise .8s ease-out both .1s; }
-      .name { animation: rise .8s ease-out both .35s; }
-      .role { animation: rise .8s ease-out both .6s; }
-      .hand { transform-origin: 238px 80px; transform-box: view-box; animation: wave 2.6s ease-in-out infinite 1s; }
+      .role { animation: rise .8s ease-out both 2.4s; }
+      .hand { transform-origin: 236px 80px; transform-box: view-box; animation: wave 2.6s ease-in-out infinite 1s; }
       .tag { opacity: 0; animation: cycle 16s ease-in-out infinite; }
-      .tag2 { animation-delay: 4s; } .tag3 { animation-delay: 8s; } .tag4 { animation-delay: 12s; }
+      .tag1 { animation-delay: 2.8s; } .tag2 { animation-delay: 6.8s; } .tag3 { animation-delay: 10.8s; } .tag4 { animation-delay: 14.8s; }
       .caret { animation: blink 1s step-end infinite; }
-      .star { animation: twinkle 3s ease-in-out infinite; }
-      .s2 { animation-delay: .7s; } .s3 { animation-delay: 1.4s; } .s4 { animation-delay: 2.1s; } .s5 { animation-delay: 2.8s; }
-      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .tag { opacity: 0; } .tag1 { opacity: 1; } }
+      .ed { stroke: #22d3ee; stroke-width: 1.4; animation: edge 3s ease-in-out infinite; }
+      .d1 { animation-delay: 1s; } .d2 { animation-delay: 2s; }
+      .n { fill: url(#node); filter: url(#glow); transform-box: fill-box; transform-origin: center; animation: pulse 2.4s ease-in-out infinite; }
+      .n2 { animation-delay: .6s; } .n3 { animation-delay: 1.2s; } .n4 { animation-delay: 1.8s; }
+      .code { fill: #64748b; animation: drift 9s linear infinite; }
+      .c2 { animation-delay: 1.5s; } .c3 { animation-delay: 3s; } .c4 { animation-delay: 4.5s; } .c5 { animation-delay: 6s; } .c6 { animation-delay: 7.5s; }
+      .eq rect { transform-box: fill-box; transform-origin: bottom; animation: bar 1.1s ease-in-out infinite; }
+      .eq rect:nth-child(2) { animation-delay: .15s; } .eq rect:nth-child(3) { animation-delay: .3s; } .eq rect:nth-child(4) { animation-delay: .45s; } .eq rect:nth-child(5) { animation-delay: .6s; }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .tag { opacity: 0; } .tag1 { opacity: 1; } .name { stroke-dasharray: none; } }
     </style>
   </defs>
 
   <g clip-path="url(#card)">
-    <rect width="1000" height="300" fill="url(#bg)"/>
-    <circle class="blob1" cx="180" cy="60" r="220" fill="url(#b1)"/>
-    <circle class="blob2" cx="860" cy="260" r="240" fill="url(#b2)"/>
-    <circle class="blob3" cx="560" cy="300" r="180" fill="url(#b3)"/>
-    <g fill="#e2e8f0">
-      <circle class="star" cx="610" cy="40" r="1.6"/><circle class="star s2" cx="690" cy="96" r="1.2"/>
-      <circle class="star s3" cx="520" cy="70" r="1.4"/><circle class="star s4" cx="960" cy="40" r="1.6"/>
-      <circle class="star s5" cx="660" cy="250" r="1.2"/><circle class="star s2" cx="40" cy="260" r="1.4"/>
-    </g>
-  </g>
+    <rect width="1000" height="320" fill="url(#bg)"/>
+    <g class="grid" opacity=".5"><rect y="-40" width="1000" height="400" fill="url(#grid)"/></g>
+    <circle class="blob1" cx="200" cy="80" r="240" fill="url(#b1)"/>
+    <circle class="blob2" cx="820" cy="250" r="260" fill="url(#b2)"/>
+    <rect class="scan" x="0" y="0" width="1000" height="2" fill="#22d3ee" opacity=".12"/>
 
-  <!-- orbit: languages around a code glyph -->
-  <circle cx="820" cy="150" r="104" fill="none" stroke="#334155" stroke-dasharray="3 7"/>
-  <circle cx="820" cy="150" r="72" fill="none" stroke="#334155" stroke-dasharray="2 6"/>
-  <circle cx="820" cy="150" r="40" fill="#111833" stroke="#475569"/>
-  <text x="820" y="158" text-anchor="middle" class="m" font-size="22" font-weight="700" fill="url(#name)">&lt;/&gt;</text>
-  <g class="ring1">
-    <g class="up1"><circle cx="924" cy="150" r="17" fill="#3178c6"/><text x="924" y="155" text-anchor="middle" class="t" font-size="12" font-weight="800" fill="#fff">TS</text></g>
-    <g class="up1"><circle cx="716" cy="150" r="17" fill="#3776ab"/><text x="716" y="155" text-anchor="middle" class="t" font-size="12" font-weight="800" fill="#ffd43b">Py</text></g>
-  </g>
-  <g class="ring2">
-    <g class="up2"><circle cx="820" cy="78" r="15" fill="#7f52ff"/><text x="820" y="83" text-anchor="middle" class="t" font-size="11" font-weight="800" fill="#fff">Kt</text></g>
-    <g class="up2"><circle cx="820" cy="222" r="15" fill="#61dafb"/><text x="820" y="227" text-anchor="middle" class="t" font-size="11" font-weight="800" fill="#0b1020">Re</text></g>
-  </g>
-  <g class="ring3">
-    <circle cx="894" cy="76" r="7" fill="#f472b6"/><circle cx="746" cy="224" r="6" fill="#22d3ee"/><circle cx="746" cy="76" r="5" fill="#a78bfa"/>
+    <!-- code snippets drifting up behind the network -->
+    <g class="m" font-size="14">
+      <text class="code" x="560" y="320">{ }</text>
+      <text class="code c2" x="930" y="330">=&gt;</text>
+      <text class="code c3" x="690" y="335">def train():</text>
+      <text class="code c4" x="840" y="325">&lt;/&gt;</text>
+      <text class="code c5" x="600" y="330">fun main()</text>
+      <text class="code c6" x="780" y="335">import pandas</text>
+    </g>
+
+    <!-- neural network: input → hidden → output, with signals travelling along the edges -->
+    <g fill="none">
+      <use href="#e1" class="ed"/><use href="#e2" class="ed d1"/><use href="#e3" class="ed d2"/><use href="#e4" class="ed"/>
+      <use href="#e5" class="ed d1"/><use href="#e6" class="ed d2"/><use href="#e7" class="ed"/><use href="#e8" class="ed d1"/>
+      <use href="#e9" class="ed d2"/><use href="#e10" class="ed"/><use href="#e11" class="ed d1"/><use href="#e12" class="ed d2"/>
+    </g>
+    <g fill="#f472b6" filter="url(#glow)">
+      <circle r="3.5"><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#e2"/></animateMotion></circle>
+      <circle r="3.5"><animateMotion dur="2.6s" begin=".5s" repeatCount="indefinite"><mpath href="#e5"/></animateMotion></circle>
+      <circle r="3.5"><animateMotion dur="2s" begin="1s" repeatCount="indefinite"><mpath href="#e6"/></animateMotion></circle>
+      <circle r="3.5"><animateMotion dur="2.4s" begin=".3s" repeatCount="indefinite"><mpath href="#e3"/></animateMotion></circle>
+    </g>
+    <g fill="#facc15" filter="url(#glow)">
+      <circle r="3.5"><animateMotion dur="2s" begin="1.1s" repeatCount="indefinite"><mpath href="#e8"/></animateMotion></circle>
+      <circle r="3.5"><animateMotion dur="2.2s" begin=".2s" repeatCount="indefinite"><mpath href="#e10"/></animateMotion></circle>
+      <circle r="3.5"><animateMotion dur="1.8s" begin=".8s" repeatCount="indefinite"><mpath href="#e11"/></animateMotion></circle>
+      <circle r="3.5"><animateMotion dur="2.4s" begin="1.4s" repeatCount="indefinite"><mpath href="#e9"/></animateMotion></circle>
+    </g>
+    <circle class="n" cx="640" cy="80" r="9"/><circle class="n n2" cx="640" cy="160" r="9"/><circle class="n n3" cx="640" cy="240" r="9"/>
+    <circle class="n n2" cx="760" cy="50" r="9"/><circle class="n n3" cx="760" cy="160" r="9"/><circle class="n n4" cx="760" cy="270" r="9"/>
+    <circle class="n n4" cx="890" cy="110" r="9"/><circle class="n" cx="890" cy="210" r="9"/>
+    <g class="m" font-size="11" fill="#94a3b8" text-anchor="middle">
+      <text x="640" y="268">input</text><text x="760" y="298">hidden</text><text x="890" y="238">output</text>
+    </g>
   </g>
 
   <!-- text -->
   <g class="hi"><text x="60" y="84" class="t" font-size="26" fill="#cbd5e1">Hi there, I'm</text>
-    <g class="hand"><text x="224" y="86" class="t" font-size="28">👋</text></g></g>
-  <g class="name"><text x="58" y="152" class="t" font-size="64" font-weight="900" fill="url(#name)">Sathwik P L</text></g>
-  <g class="role"><text x="60" y="192" class="t" font-size="21" fill="#94a3b8">Full-stack developer · web apps, data &amp; machine learning</text></g>
+    <g class="hand"><text x="222" y="86" class="t" font-size="28">👋</text></g></g>
+  <text class="name t" x="58" y="156" font-size="70" font-weight="900">Sathwik P L</text>
+  <g class="role"><text x="60" y="198" class="t" font-size="20" fill="#94a3b8">Full-stack developer · web apps, data &amp; machine learning</text></g>
 
-  <g class="m" font-size="18" fill="#22d3ee">
-    <text class="tag tag1" x="60" y="240">&gt; building React + Next.js apps people actually use<tspan class="caret">▍</tspan></text>
-    <text class="tag tag2" x="60" y="240">&gt; training models in Python, shipping them behind Flask<tspan class="caret">▍</tspan></text>
-    <text class="tag tag3" x="60" y="240">&gt; writing Android apps in Kotlin<tspan class="caret">▍</tspan></text>
-    <text class="tag tag4" x="60" y="240">&gt; idea → live demo on Vercel, same day<tspan class="caret">▍</tspan></text>
+  <!-- terminal pill with a live equaliser and cycling lines -->
+  <g class="role">
+    <rect x="58" y="226" width="500" height="44" rx="12" fill="#0b1226" stroke="#1e3a5f"/>
+    <g class="eq" fill="#22d3ee"><rect x="74" y="236" width="4" height="24" rx="2"/><rect x="81" y="236" width="4" height="24" rx="2"/><rect x="88" y="236" width="4" height="24" rx="2"/><rect x="95" y="236" width="4" height="24" rx="2"/><rect x="102" y="236" width="4" height="24" rx="2"/></g>
+    <g class="m" font-size="16" fill="#e2e8f0">
+      <text class="tag tag1" x="120" y="254"><tspan fill="#22d3ee">$</tspan> building React + Next.js apps<tspan class="caret" fill="#22d3ee">▍</tspan></text>
+      <text class="tag tag2" x="120" y="254"><tspan fill="#22d3ee">$</tspan> training models, serving them with Flask<tspan class="caret" fill="#22d3ee">▍</tspan></text>
+      <text class="tag tag3" x="120" y="254"><tspan fill="#22d3ee">$</tspan> writing Android apps in Kotlin<tspan class="caret" fill="#22d3ee">▍</tspan></text>
+      <text class="tag tag4" x="120" y="254"><tspan fill="#22d3ee">$</tspan> idea → live demo on Vercel<tspan class="caret" fill="#22d3ee">▍</tspan></text>
+    </g>
   </g>
 </svg>

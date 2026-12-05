@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 40" width="1000" height="40" role="img" aria-label="">
+  <defs>
+    <linearGradient id="g" x1="0" x2="1">
+      <stop offset="0" stop-color="#a78bfa" stop-opacity="0"/><stop offset=".3" stop-color="#a78bfa"/>
+      <stop offset=".7" stop-color="#22d3ee"/><stop offset="1" stop-color="#f472b6" stop-opacity="0"/>
+    </linearGradient>
+    <style>
+      @keyframes slide { from { transform: translateX(0); } to { transform: translateX(-200px); } }
+      @keyframes run { from { stroke-dashoffset: 1200; } to { stroke-dashoffset: 0; } }
+      .w { animation: slide 4s linear infinite; }
+      .spark { stroke-dasharray: 60 1140; animation: run 3s linear infinite; }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+  </defs>
+  <g class="w" fill="none" stroke="url(#g)" stroke-width="2">
+    <path d="M0 20 Q50 4 100 20 T200 20 T300 20 T400 20 T500 20 T600 20 T700 20 T800 20 T900 20 T1000 20 T1100 20 T1200 20"/>
+  </g>
+  <path class="spark" d="M0 20 H1000" stroke="#ffffff" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/>
+</svg>
